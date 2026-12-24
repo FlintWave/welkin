@@ -1,5 +1,7 @@
 # Welkin Roadmap
 
+> This page describes the v0.1.0-alpha release and its known gaps. For the current plan, see [openspec/ROADMAP.md](openspec/ROADMAP.md).
+
 OpenSim 0.9.3.0 C# to Rust port. LGPL-3.0-or-later.
 
 ## Current Release (v0.1.0-alpha)
@@ -168,14 +170,18 @@ UpdateNotecardTaskInventory, UpdateScriptTask, ViewerMetrics.
 Fix: add these to the KNOWN_CAPS list in main.rs seed handler (~line 4437).
 Many still need their stub handlers replaced with real implementations (see P4).
 
-## In Progress
+## In Progress (historical, November 2026)
+
+Both changes were closed as superseded on 2026-12-23.
 
 | Change | Done | Remaining | Focus |
 |---|---|---|---|
 | integration-wiring | 30/35 | 5 | End-to-end integration verification |
 | firestorm-session | 29/36 | 7 | Firestorm viewer compatibility testing |
 
-## Done (24 changes, all tasks complete)
+## Done (historical, November 2026)
+
+The assessment of 2026-11-22 found that most of a sample of these ticked tasks do not work in a running grid. Do not rely on this table.
 
 | Change | Tasks | Summary |
 |---|---|---|

@@ -3,7 +3,7 @@
 [← Back to docs](index.md) · [Architecture](architecture.md) · [Decisions](decisions.md#ar1) · Previous: [Region modules](region-modules-summary.md) · Next: [Social modules](social-modules-summary.md)
 
 Status: accepted (18 of 18 tasks, 8 sections, 205 tests). Security review
-verdict: CONDITIONAL PASS. Change: `openspec/changes/archives/`.
+verdict: CONDITIONAL PASS. Change: `openspec/changes/archive/2026-12-23-archives/`.
 
 ## What was built
 
