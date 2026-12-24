@@ -81,7 +81,7 @@ In `welkin.toml`:
 enabled = false
 provider = "ollama"           # ollama | claude | openai | custom
 endpoint = "http://localhost:11434"
-model = "llama3:latest"       # provider-specific model name
+model = "<model name>"        # provider-specific model name
 api_key = ""                  # empty for local providers
 chat_channel = 9999           # 0 = disabled, otherwise channel number
 max_tokens_per_request = 4096

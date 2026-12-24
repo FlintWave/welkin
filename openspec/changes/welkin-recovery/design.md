@@ -499,7 +499,7 @@ Dependency order: P0 → P1 → P2 → P3 → P4, then P5 (social/services), P6 
 |---|---|---|---|
 | 1.1 | ADRs: dark-factory rollback; script VM (owner decision, see Q1); module host and ClientApi; service traits; errors; concurrency; supersede D2. | low | ADR files merged; ROADMAP decision 4 updated. |
 | 1.2 | `xtask parity` generator and `openspec/changes/parity-baseline` with the generated matrix; one row per C# item with status and a file:line or test name. | low | CI artifact; numbers match section 5 within a few items. |
-| 1.3 | Rebuild `openspec/specs/` from archived deltas, keeping only requirements with a passing test; give every active change proposal/design/tasks/spec deltas; rename `archives` to `oar-iar-archives`. | low | `openspec validate --all --strict` green. |
+| 1.3 | Rebuild `openspec/specs/` from archived deltas, keeping only requirements with a passing test. (Superseded changes were archived and the active ones given spec deltas on 2026-12-23.) | low | `openspec validate --all --strict` green. |
 | 1.4 | welkin-runtime ServerBase: tracing from config, Prometheus recorder with first counters (logins, circuits, packets in/out, frame time, scripts), `/metrics` on the private port, task supervisor, shutdown. Delete alias functions. | medium | Integration test kills a supervised task and checks exit code. |
 | 1.5 | Typed config schema with `--check-config`; per-service URIs with C# key names; examples under `config/`. | medium | Tests for fallback order and missing-key failure. |
 | 1.6 | Service traits and Remote connectors over one shared reqwest client with timeouts; Local connectors over welkin-data; asset cache decorator; ServiceRegistry. | medium | Contract tests run each trait against Local and against Remote-backed-by-Robust. |
@@ -743,6 +743,7 @@ Re-plan each as a new OpenSpec change against the real crates, with C# or SL vie
 8. **Budget and disk guards:** stop when free disk is under 20 GB; target directory pinned on the 2 TB store; `cargo clean` after each phase.
 9. **Kill switch and heartbeat sanity:** the controller stops if its own accounting goes inconsistent (for example `"remaining": -17`).
 10. **Human checkpoint:** an autonomous run produces PRs, never merges. The owner or Claude PM signs off each merge.
+    Changed by the owner on 2026-12-23 for the agent factory: it may merge any work that passes every check, including high risk. The conditions that must hold first are in the `live-test-grid` change, `design.md` section 4. Until then this rule stands.
 
 ---
 
@@ -756,5 +757,6 @@ Re-plan each as a new OpenSpec change against the real crates, with C# or SL vie
 6. **Extra features before parity.** Should any extras (EEP and PBR are the most viewer-visible) move ahead of Phases 6-10, or wait as planned?
 7. **Portal, companion and capacity assessor.** Keep and finish, freeze as prototypes out of the default build, or remove from the repo?
 8. **Dark factory future.** Retire it, or rebuild it with the section 7.3 gates in `~/Projects/dark-factory-framework` before any further autonomous runs?
+   Answered 2026-12-23: retired. Autonomous work will run in the owner's Fabro factory once the Phase 0 items marked in `tasks.md` are done.
 9. **Multi-region per process.** Required for parity (C# hosts many regions in one process), or is one region per process acceptable?
 10. **Scripting pass-rate gate.** What execution pass rate against the C# baseline counts as "scripting done" for the corpus (proposed: 90% of the curated 25 first, then a ratchet on the full corpus)?
