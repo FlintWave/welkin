@@ -4,6 +4,8 @@
 Integration tests are gated behind `#[cfg(feature = "integration")]`.
 All protocol constants copied from OpenSim/LibreMetaverse C# source.
 
+Note, 2026-12-23: code for phases 1 and 2 is in the crate, but the boxes were reset and have not been checked against it. Check them first. After that, do the tasks that the `live-test-grid` scenarios need: 1.13, 1.14, 2.6, 2.7, then 5.1 to 5.4. The licence also needs a decision: `proposal.md` and `docs/realmwalker.md` say Apache-2.0, the crate says LGPL-3.0-or-later, and it depends on LGPL crates.
+
 ## Phase 1: Login + Circuit + Chat (minimum viable bot)
 
 - [ ] 1.1 Scaffold `welkin-realmwalker` crate in workspace with Cargo.toml, dependencies (welkin-net, welkin-msg, welkin-types, tokio, reqwest, quick-xml, serde, serde_json), and empty lib.rs

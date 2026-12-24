@@ -1,6 +1,31 @@
 # Roadmap: OpenSimulator 0.9.3.0 ported to Rust
 
-Status: implementation. 18/20 original changes complete, 3 new parity changes added, viewer validation in progress. Last updated 2026-11-14.
+Last updated 2026-12-23. This is the project's one roadmap. The root `ROADMAP.md` describes the v0.1.0-alpha release.
+
+## Current plan
+
+Main goal: feature parity with OpenSimulator 0.9.3.0. Everything else waits.
+
+The work is planned in `changes/welkin-recovery`, whose assessment of November 2026 found that much of what this file once called accepted does not work in a running grid. A phase is finished when a viewer or a bot can do what its done condition says, not when its boxes are ticked.
+
+| Phase | Result | State |
+|---|---|---|
+| 0 | Fake work removed, honest checks, builds that can be trusted | in progress |
+| Test grid | Always-running grid on the newest `main`, checked by bots (`changes/live-test-grid`) | proposed |
+| Agent factory | Autonomous work begins | after the Phase 0 items marked in its `tasks.md` |
+| 1 | Backbone: events, modules, services, parity report generated from the C# source | not started |
+| 2 | Secure login to one region | not started |
+| 3 | What people build is saved correctly | not started |
+| 4 | Building, inventory and land in one region | not started |
+| 5 | Friends, groups, search and other grid services | not started |
+| 6 | Several regions: teleport and crossing | not started |
+| 7 | Physics | not started |
+| 8 | Scripting | not started |
+| 9 | Hypergrid | not started |
+| 10 | Operations, migration and cutover | not started |
+| 11 | Features beyond 0.9.3.0: environments, PBR, Bakes on Mesh, Animesh, voice, portal | after parity |
+
+`changes/realmwalker` runs beside these, ordered by what the test grid needs. Ideas for later, such as large streamed terrain and navigation maps for AI, are in `ideas/` and are not planned work.
 
 ## Goal
 
@@ -83,7 +108,9 @@ directories, almost all in the Prebuild build tool, which is not ported.
 8. **Workforce.** Coding and first-pass review go to `beam:cloud` workers.
    Claude writes proposals, reviews adversarially and signs off merges.
 
-## Phases
+## Phases (historical, November 2026)
+
+"Accepted" and "done" below were not checked against a running grid. Use the current plan above.
 
 Each row becomes one or more OpenSpec changes. A change proposal is written
 when its phase starts, so later rows are placeholders until then.
@@ -196,7 +223,9 @@ New features that are mostly connectors:
 | Single sign-on for web tools | `openidconnect` | Low |
 | Region modules as sandboxed plug-ins | `wasmtime` | Medium |
 
-## Parity audit (2026-11-14)
+## Parity audit (2026-11-14, historical)
+
+Replaced by section 5 of `changes/welkin-recovery/design.md`. The "100%" for grid services is wrong.
 
 Automated audit of the Rust codebase (143,607 lines, 25 crates) against C#
 OpenSim 0.9.3.0. ROBUST services are complete; the region simulator is thin.
@@ -226,10 +255,10 @@ Full audit report: `scratchpad/parity-audit.md` in the session directory.
 - D1: resolved, LGPL-3.0-or-later with Aurora crates reused.
 - OSgrid: whether it accepts regions run on third-party software. Its FAQ
   refused automated access; the administrators must be asked.
-- D2: resolved. Repository is `welkin` at
-  `/var/home/erik/Projects/welkin/`, local git only, no remote
-  (operator decision, 2026-11-13). The C# reference tree stays at
-  `/var/home/erik/Projects/opensim-0.9.3.0-source/`.
+- D2: superseded. The first decision was local git only, with no remote. The
+  main copy will move to the owner's Gitea server with a public mirror on
+  GitHub (operator decision, 2026-12-23). Until then GitHub is the main copy.
 - Provenance of `bin/openmetaverse_data`, the `bin/assets` library and the
   protocol message template (all originate with Linden Lab).
-- Pathfinding is not planned (operator decision, 2026-11-13).
+- Pathfinding is not planned before parity (operator decision, 2026-11-13;
+  reopened as a later idea on 2026-12-23, see `ideas/navigation-maps.md`).
